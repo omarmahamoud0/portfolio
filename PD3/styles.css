@@ -1,0 +1,744 @@
+/* ==========================================================================
+   Omar Mahamoud | Student Portfolio
+   Project Deliverable #3 - Update with Hospital Triage App
+
+   Design tokens (see README.md for the full design system):
+   Navy        #0F172A   page / header / footer / dark cards
+   Slate dark  #1E293B   dark section background
+   Slate line  #334155   borders on dark surfaces
+   Sky         #38BDF8   accent, buttons, labels
+   Sky light   #7DD3FC   button hover
+   Sky text    #0284C7   accent text on light backgrounds
+   Sky deep    #0369A1   link hover on light backgrounds
+   Off-white   #F8FAFC   light section background / text on dark
+   Pale slate  #E2E8F0   info cards, contact background, borders
+   Body text   #475569   paragraphs on light backgrounds
+   Light text  #CBD5E1   paragraphs on dark backgrounds
+   Font: Arial, Helvetica, sans-serif
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Base / reset
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0F172A;
+    color: #F8FAFC;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    transition: 0.2s ease;
+}
+
+/* Layout wrapper used by every section */
+.container {
+    width: min(1100px, 84%);
+    margin: 0 auto;
+}
+
+/* NEW (PD2) Accessibility: visible keyboard focus on all interactive elements */
+a:focus-visible {
+    outline: 3px solid #38BDF8;
+    outline-offset: 3px;
+}
+
+/* NEW (PD2) Accessibility: skip link, hidden until focused with the keyboard */
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 10px;
+    z-index: 200;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background-color: #38BDF8;
+    color: #0F172A;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+
+/* ==========================================================================
+   2. Header / navigation
+   ========================================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #0F172A;
+    border-bottom: 1px solid #1E293B;
+}
+
+.site-header nav {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo {
+    color: #F8FAFC;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #CBD5E1;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #38BDF8;
+}
+
+
+/* ==========================================================================
+   3. Hero
+   ========================================================================== */
+
+.hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.10), transparent 30%),
+        #0F172A;
+}
+
+.hero-content {
+    padding: 90px 0;
+}
+
+/* Small uppercase labels (hero eyebrow and numbered section labels) */
+.eyebrow,
+.section-label {
+    color: #38BDF8;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    max-width: 800px;
+    margin: 8px 0;
+    font-size: clamp(48px, 8vw, 82px);
+    line-height: 1.05;
+    letter-spacing: 2px;
+}
+
+.hero-role {
+    margin: 20px 0 10px;
+    font-size: 24px;
+    color: #CBD5E1;
+}
+
+.hero-description {
+    max-width: 680px;
+    margin: 0 0 30px;
+    color: #94A3B8;
+    font-size: 18px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* ==========================================================================
+   4. Buttons
+   ========================================================================== */
+
+.button {
+    display: inline-block;
+    width: fit-content;
+    padding: 12px 22px;
+    border: 2px solid #38BDF8;
+    border-radius: 6px;
+    background-color: #38BDF8;
+    color: #0F172A;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.button:hover {
+    background-color: #7DD3FC;
+    border-color: #7DD3FC;
+}
+
+.button-secondary {
+    background-color: transparent;
+    color: #38BDF8;
+}
+
+.button-secondary:hover {
+    background-color: #38BDF8;
+    color: #0F172A;
+}
+
+
+/* ==========================================================================
+   5. Sections (light by default, .section-dark for dark)
+   ========================================================================== */
+
+.section {
+    padding: 90px 0;
+    background-color: #F8FAFC;
+    color: #0F172A;
+}
+
+.section-dark {
+    background-color: #1E293B;
+    color: #F8FAFC;
+}
+
+.section h2 {
+    margin: 5px 0 35px;
+    font-size: clamp(34px, 5vw, 48px);
+    line-height: 1.1;
+}
+
+.section > .container > p:not(.section-label) {
+    color: #475569;
+}
+
+.section-dark .section-label {
+    color: #38BDF8;
+}
+
+/* NEW (PD2) Intro paragraph placed under a section heading on dark sections */
+.section-dark .section-intro {
+    max-width: 720px;
+    margin: -15px 0 35px;
+    color: #CBD5E1;
+    font-size: 18px;
+}
+
+/* NEW (PD2) Sub-heading used inside a long section (e.g. the Yatzy section) */
+.subheading {
+    margin: 60px 0 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #E2E8F0;
+    font-size: 26px;
+}
+
+
+/* ==========================================================================
+   6. About grid and info card
+   ========================================================================== */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.about-grid p {
+    color: #475569;
+}
+
+.about-grid .lead {
+    margin-top: 0;
+    color: #334155;
+    font-size: 20px;
+}
+
+.info-card {
+    padding: 30px;
+    background-color: #E2E8F0;
+    border-left: 4px solid #38BDF8;
+    border-radius: 6px;
+}
+
+.info-card h3 {
+    margin-top: 0;
+}
+
+.info-title {
+    margin-bottom: 0;
+    font-weight: bold;
+    color: #0F172A !important;
+}
+
+.muted {
+    color: #64748B !important;
+}
+
+
+/* ==========================================================================
+   7. Dark cards (Skills and Technologies)
+   ========================================================================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 30px;
+    background-color: #0F172A;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
+
+.card-number {
+    color: #38BDF8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.card h3 {
+    margin: 15px 0 10px;
+    font-size: 21px;
+}
+
+.card p {
+    margin-bottom: 0;
+    color: #CBD5E1;
+}
+
+/* NEW (PD2) Bulleted list inside a dark card (Technologies section) */
+.card-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #CBD5E1;
+}
+
+.card-list li {
+    margin-bottom: 10px;
+}
+
+.card-list li:last-child {
+    margin-bottom: 0;
+}
+
+.card-list strong {
+    color: #F8FAFC;
+}
+
+
+/* ==========================================================================
+   8. NEW (PD2) Yatzy section components
+   ========================================================================== */
+
+/* Figure: game screenshot with caption */
+.figure {
+    margin: 50px 0 0;
+}
+
+.figure img {
+    width: 100%;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+}
+
+.figure figcaption {
+    margin-top: 10px;
+    color: #64748B;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Technology grid: light cards, accent bar on the left */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.tech-item {
+    padding: 20px 22px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #38BDF8;
+    border-radius: 6px;
+}
+
+.tech-item h4 {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.tech-item p {
+    margin: 0;
+    color: #475569;
+    font-size: 15px;
+}
+
+/* Feature grid: highlights and challenges on a pale slate surface */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 25px 28px;
+    background-color: #E2E8F0;
+    border-radius: 8px;
+}
+
+.feature-card h4 {
+    margin: 0 0 8px;
+    color: #0369A1;
+    font-size: 19px;
+}
+
+.feature-card p {
+    margin: 0;
+    color: #334155;
+}
+
+/* Callout: short note, e.g. the design system reference */
+.callout {
+    margin-top: 50px;
+    padding: 22px 28px;
+    background-color: #0F172A;
+    border-left: 4px solid #38BDF8;
+    border-radius: 6px;
+    color: #CBD5E1;
+}
+
+.callout h4 {
+    margin: 0 0 6px;
+    color: #F8FAFC;
+    font-size: 18px;
+}
+
+.callout p {
+    margin: 0;
+}
+
+/* Links on dark surfaces need the lighter accent for contrast */
+.callout .text-link {
+    color: #38BDF8;
+}
+
+.callout .text-link:hover {
+    color: #7DD3FC;
+}
+
+
+/* ==========================================================================
+   9. Projects
+   ========================================================================== */
+
+/* CHANGED (PD2): auto-fit columns so four project cards fit without an orphan
+   (was repeat(3, 1fr) in Deliverable #1) */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    overflow: hidden;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+}
+
+.project-image {
+    height: 190px;
+    overflow: hidden;
+    background-color: #0F172A;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-content {
+    padding: 25px;
+}
+
+.project-tag {
+    color: #0284C7;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.project-content h3 {
+    margin: 10px 0;
+    font-size: 22px;
+}
+
+.project-content p {
+    color: #475569;
+}
+
+.text-link {
+    color: #0284C7;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.text-link:hover {
+    color: #0369A1;
+}
+
+
+/* ==========================================================================
+   10. Contact
+   ========================================================================== */
+
+.contact-section {
+    background-color: #E2E8F0;
+    text-align: center;
+}
+
+.contact-content {
+    max-width: 700px;
+}
+
+.contact-content p:not(.section-label) {
+    margin: 0 auto 30px;
+    color: #475569;
+    font-size: 18px;
+}
+
+
+/* ==========================================================================
+   11. Footer
+   ========================================================================== */
+
+.site-footer {
+    padding: 30px 0;
+    background-color: #0F172A;
+    color: #CBD5E1;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-content p {
+    margin: 0;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: #CBD5E1;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #38BDF8;
+}
+
+
+/* ==========================================================================
+   12. Responsive
+   ========================================================================== */
+
+/* Tablet and below */
+@media (max-width: 1000px) {
+    /* CHANGED (PD2): seven nav links need to wrap sooner than five did */
+    .site-header nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 850px) {
+    .hero {
+        min-height: auto;
+    }
+
+    .about-grid,
+    .cards,
+    .project-grid,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid {
+        gap: 30px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    .container {
+        width: 90%;
+    }
+
+    .hero-content {
+        padding: 70px 0;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-role {
+        font-size: 20px;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .subheading {
+        margin-top: 45px;
+        font-size: 22px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   13. NEW (PD3) Navigation dropdowns
+   ========================================================================== */
+
+.dropdown {
+    position: relative;
+}
+
+/* The button looks like the other navigation links */
+.dropdown-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #CBD5E1;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Small down arrow, flipped when the menu is open */
+.dropdown-toggle::after {
+    content: "";
+    display: inline-block;
+    margin-left: 7px;
+    border: 5px solid transparent;
+    border-top-color: currentColor;
+    vertical-align: -3px;
+}
+
+.dropdown-toggle[aria-expanded="true"]::after {
+    transform: translateY(-5px) rotate(180deg);
+}
+
+.dropdown-toggle:hover,
+.dropdown-toggle[aria-expanded="true"] {
+    color: #38BDF8;
+}
+
+.dropdown-toggle:focus-visible {
+    outline: 3px solid #38BDF8;
+    outline-offset: 3px;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 210px;
+    margin: 0;
+    padding: 8px 0;
+    list-style: none;
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
+
+.dropdown-menu.open {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 18px;
+    white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+    background-color: #0F172A;
+}
+
+
+/* ==========================================================================
+   14. NEW (PD3) Section helpers
+   ========================================================================== */
+
+/* Slightly darker light background to separate two light sections */
+.section-alt {
+    background-color: #E2E8F0;
+}
+
+.section-alt .info-card,
+.section-alt .feature-card {
+    background-color: #F8FAFC;
+}
+
+.section-alt .subheading {
+    border-bottom-color: #F8FAFC;
+}
+
+/* Figure placed directly under a subheading */
+.figure-flush {
+    margin-top: 0;
+}
+
+/* Stop the sticky header from covering a section title after a jump */
+section[id] {
+    scroll-margin-top: 76px;
+}
